@@ -24,3 +24,40 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Parallax Page Transition Styles */
+.page-transition-container {
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
+              opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, opacity;
+}
+
+.page-transition-out {
+  transform: scale(0.85) translateZ(0);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.page-transition-in {
+  animation: slideUpFromBottom 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes slideUpFromBottom {
+  0% {
+    transform: translate3d(0, 100%, 0) scale(1);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Ensure smooth hardware-accelerated transitions */
+.page-transition-container,
+.page-transition-out,
+.page-transition-in {
+  backface-visibility: hidden;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
